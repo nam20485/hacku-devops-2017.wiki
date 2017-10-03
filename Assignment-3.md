@@ -141,6 +141,43 @@ docker-compose run web sniffer
 ```
 * This will automatically run the tests each time you make changes to the code
 
+Create a file called tests.py with the following contents:
+
+```python
+from django.test import TestCase
+
+class FooAPITestCase(TestCase):
+
+    def setUp(self):
+        pass
+
+#    def test_pass(self):
+#        assert True is True
+
+#    def test_fail(self):
+#        assert False is True
+
+    def tearDown(self):
+        pass
+```
+
+Open the file in a text editor and uncomment the following lines:
+```python
+    def test_pass(self):
+        assert True is True
+```
+
+* Save the file and note that the sniffer process detects and runs the updated tests, showing 1 passing
+
+Now uncomment the following lines:
+```python
+    def test_fail(self):
+        assert False is True
+```
+
+* Save the file and note that the sniffer process detects and runs the updated tests, showing 1 pass and the stack trace for the failing test
+
+
 ### Step 5 - Unit Test Coverage Reporting
 
 * Generate code coverage report to stdout
